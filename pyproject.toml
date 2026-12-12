@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-controlnet-aux-offline"
 description = "Offline-ready, memory-guarded repackaging of comfyui_controlnet_aux with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.1.7"
+version = "1.1.8"
 dependencies = []
 
 [project.urls]
