@@ -1,3 +1,105 @@
+# comfyui controlnet aux
+
+把参考图转换成 ControlNet 所需的控制图，包括边缘、线稿、深度、法线和人体姿态。可先在 AIO 预处理器中对比结果，再把选定的控制图接入对应的 ControlNet。
+
+[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/164-aux-canny.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE.txt)　·　[原版说明](#original)
+
+## 使用示例
+
+```mermaid
+flowchart LR
+    A["载入参考照片"] --> B["选择边缘检测"] --> C["调整预处理分辨率"] --> D["将边缘图送入控制模型"]
+    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+```
+
+## 安装与定位
+
+接口参考版本 **1.2.0**　·　**57** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
+
+在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+
+```bash
+comfy node install comfyui-controlnet-aux-offline@1.2.0 --mode local --no-deps --exit-on-fail
+```
+
+重启 ComfyUI 后，在画布上双击并搜索 **AIO Aux Preprocessor**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+
+<a name="catalog"></a>
+
+## 节点索引
+
+点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+
+| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
+|:---|:---|---:|:---|
+| [AIO Aux Preprocessor](docs-cn/ports-01.md#node-1) | `AIO_Preprocessor` | 1 / 2 | `IMAGE` |
+| [ControlNetAuxSimpleAddText](docs-cn/ports-01.md#node-2) | `ControlNetAuxSimpleAddText` | 2 / 0 | `IMAGE` |
+| [Enchance And Resize Hint Images](docs-cn/ports-01.md#node-3) | `HintImageEnchance` | 4 / 0 | `IMAGE` |
+| [Execute All ControlNet Preprocessors](docs-cn/ports-01.md#node-4) | `ExecuteAllControlNetPreprocessors` | 1 / 1 | `IMAGE` |
+| [Generation Resolution From Image](docs-cn/ports-01.md#node-5) | `ImageGenResolutionFromImage` | 1 / 0 | `INT` |
+| [Generation Resolution From Latent](docs-cn/ports-01.md#node-6) | `ImageGenResolutionFromLatent` | 1 / 0 | `INT` |
+| [Pixel Perfect Resolution](docs-cn/ports-01.md#node-7) | `PixelPerfectResolution` | 4 / 0 | `INT` |
+| [Preprocessor Selector](docs-cn/ports-01.md#node-8) | `ControlNetPreprocessorSelector` | 1 / 0 | `COMBO` |
+| [DensePose Estimator](docs-cn/ports-01.md#node-9) | `DensePosePreprocessor` | 1 / 3 | `IMAGE` |
+| [MediaPipe Face Mesh](docs-cn/ports-01.md#node-10) | `MediaPipe-FaceMeshPreprocessor` | 1 / 3 | `IMAGE` |
+| [OpenPose Pose](docs-cn/ports-02.md#node-11) | `OpenposePreprocessor` | 1 / 5 | `IMAGE` · `POSE_KEYPOINT` |
+| [Anime Lineart](docs-cn/ports-02.md#node-12) | `AnimeLineArtPreprocessor` | 1 / 1 | `IMAGE` |
+| [AnyLine Lineart](docs-cn/ports-02.md#node-13) | `AnyLineArtPreprocessor_aux` | 1 / 6 | `IMAGE` |
+| [Binary Lines](docs-cn/ports-02.md#node-14) | `BinaryPreprocessor` | 1 / 2 | `IMAGE` |
+| [Canny Edge](docs-cn/ports-02.md#node-15) | `CannyEdgePreprocessor` | 1 / 3 | `IMAGE` |
+| [Diffusion Edge (batch size ↑ =&gt; speed ↑, VRAM ↑)](docs-cn/ports-02.md#node-16) | `DiffusionEdge_Preprocessor` | 1 / 3 | `IMAGE` |
+| [Fake Scribble Lines (aka scribble\_hed)](docs-cn/ports-02.md#node-17) | `FakeScribblePreprocessor` | 1 / 2 | `IMAGE` |
+| [HED Soft-Edge Lines](docs-cn/ports-02.md#node-18) | `HEDPreprocessor` | 1 / 2 | `IMAGE` |
+| [M-LSD Lines](docs-cn/ports-02.md#node-19) | `M-LSDPreprocessor` | 1 / 3 | `IMAGE` |
+| [Manga Lineart (aka lineart\_anime\_denoise)](docs-cn/ports-02.md#node-20) | `Manga2Anime_LineArt_Preprocessor` | 1 / 1 | `IMAGE` |
+| [PiDiNet Soft-Edge Lines](docs-cn/ports-03.md#node-21) | `PiDiNetPreprocessor` | 1 / 2 | `IMAGE` |
+| [PyraCanny](docs-cn/ports-03.md#node-22) | `PyraCannyPreprocessor` | 1 / 3 | `IMAGE` |
+| [Realistic Lineart](docs-cn/ports-03.md#node-23) | `LineArtPreprocessor` | 1 / 2 | `IMAGE` |
+| [Scribble Lines](docs-cn/ports-03.md#node-24) | `ScribblePreprocessor` | 1 / 1 | `IMAGE` |
+| [Scribble PiDiNet Lines](docs-cn/ports-03.md#node-25) | `Scribble_PiDiNet_Preprocessor` | 1 / 2 | `IMAGE` |
+| [Scribble XDoG Lines](docs-cn/ports-03.md#node-26) | `Scribble_XDoG_Preprocessor` | 1 / 2 | `IMAGE` |
+| [Standard Lineart](docs-cn/ports-03.md#node-27) | `LineartStandardPreprocessor` | 1 / 3 | `IMAGE` |
+| [TEEDPreprocessor](docs-cn/ports-03.md#node-28) | `TEEDPreprocessor` | 1 / 2 | `IMAGE` |
+| [BAE Normal Map](docs-cn/ports-03.md#node-29) | `BAE-NormalMapPreprocessor` | 1 / 1 | `IMAGE` |
+| [Depth Anything](docs-cn/ports-03.md#node-30) | `DepthAnythingPreprocessor` | 1 / 2 | `IMAGE` |
+| [Depth Anything V2 - Relative](docs-cn/ports-04.md#node-31) | `DepthAnythingV2Preprocessor` | 1 / 2 | `IMAGE` |
+| [DSINE Normal Map](docs-cn/ports-04.md#node-32) | `DSINE-NormalMapPreprocessor` | 1 / 3 | `IMAGE` |
+| [LeReS Depth Map (enable boost for leres++)](docs-cn/ports-04.md#node-33) | `LeReS-DepthMapPreprocessor` | 1 / 4 | `IMAGE` |
+| [MeshGraphormer Hand Refiner](docs-cn/ports-04.md#node-34) | `MeshGraphormer-DepthMapPreprocessor` | 1 / 7 | `IMAGE` · `MASK` |
+| [MeshGraphormer Hand Refiner With External Detector](docs-cn/ports-04.md#node-35) | `MeshGraphormer+ImpactDetector-DepthMapPreprocessor` | 2 / 9 | `IMAGE` · `MASK` |
+| [Metric3D Depth Map](docs-cn/ports-04.md#node-36) | `Metric3D-DepthMapPreprocessor` | 1 / 4 | `IMAGE` |
+| [Metric3D Normal Map](docs-cn/ports-04.md#node-37) | `Metric3D-NormalMapPreprocessor` | 1 / 4 | `IMAGE` |
+| [MiDaS Depth Map](docs-cn/ports-04.md#node-38) | `MiDaS-DepthMapPreprocessor` | 1 / 3 | `IMAGE` |
+| [MiDaS Normal Map](docs-cn/ports-04.md#node-39) | `MiDaS-NormalMapPreprocessor` | 1 / 3 | `IMAGE` |
+| [Zoe Depth Anything](docs-cn/ports-04.md#node-40) | `Zoe_DepthAnythingPreprocessor` | 1 / 2 | `IMAGE` |
+| [Zoe Depth Map](docs-cn/ports-05.md#node-41) | `Zoe-DepthMapPreprocessor` | 1 / 1 | `IMAGE` |
+| [Mask Optical Flow (DragNUWA)](docs-cn/ports-05.md#node-42) | `MaskOptFlow` | 2 / 0 | `OPTICAL_FLOW` · `IMAGE` |
+| [Unimatch Optical Flow](docs-cn/ports-05.md#node-43) | `Unimatch_OptFlowPreprocessor` | 4 / 0 | `OPTICAL_FLOW` · `IMAGE` |
+| [Image Intensity](docs-cn/ports-05.md#node-44) | `ImageIntensityDetector` | 1 / 2 | `IMAGE` |
+| [Image Luminance](docs-cn/ports-05.md#node-45) | `ImageLuminanceDetector` | 1 / 2 | `IMAGE` |
+| [Anime Face Segmentor](docs-cn/ports-05.md#node-46) | `AnimeFace_SemSegPreprocessor` | 1 / 2 | `IMAGE` · `MASK` |
+| [OneFormer ADE20K Segmentor](docs-cn/ports-05.md#node-47) | `OneFormer-ADE20K-SemSegPreprocessor` | 1 / 1 | `IMAGE` |
+| [OneFormer COCO Segmentor](docs-cn/ports-05.md#node-48) | `OneFormer-COCO-SemSegPreprocessor` | 1 / 1 | `IMAGE` |
+| [Semantic Segmentor (legacy, alias for UniFormer)](docs-cn/ports-05.md#node-49) | `SemSegPreprocessor` | 1 / 1 | `IMAGE` |
+| [UniFormer Segmentor](docs-cn/ports-05.md#node-50) | `UniFormer-SemSegPreprocessor` | 1 / 1 | `IMAGE` |
+| [Color Pallete](docs-cn/ports-06.md#node-51) | `ColorPreprocessor` | 1 / 1 | `IMAGE` |
+| [Content Shuffle](docs-cn/ports-06.md#node-52) | `ShufflePreprocessor` | 1 / 2 | `IMAGE` |
+| [Inpaint Preprocessor](docs-cn/ports-06.md#node-53) | `InpaintPreprocessor` | 2 / 1 | `IMAGE` |
+| [SAM Segmentor](docs-cn/ports-06.md#node-54) | `SAMPreprocessor` | 1 / 1 | `IMAGE` |
+| [Tile](docs-cn/ports-06.md#node-55) | `TilePreprocessor` | 1 / 2 | `IMAGE` |
+| [TTPlanet Tile GuidedFilter](docs-cn/ports-06.md#node-56) | `TTPlanet_TileGF_Preprocessor` | 1 / 5 | `IMAGE` |
+| [TTPlanet Tile Simple](docs-cn/ports-06.md#node-57) | `TTPlanet_TileSimple_Preprocessor` | 1 / 2 | `IMAGE` |
+
+<a name="original"></a>
+
+## 原版说明
+
+<details>
+<summary>展开查看原有文档、来源与版本说明</summary>
+
 # comfyui-controlnet-aux-offline
 
 Offline-ready, memory-guarded repackaging of [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux) (`unknown`) for air-gapped ComfyUI deployments and memory-bounded containers.
@@ -10,3 +112,6 @@ Offline-ready, memory-guarded repackaging of [comfyui_controlnet_aux](https://gi
 - **CPU-only & headless safety**: Guarded `9` `torch.cuda.empty_cache()` call(s) and `0` top-level `PromptServer.instance` reference(s).
 - **Local static assets**: all local / no remote runtime assets; stripped `0` remote `<img>` tag(s) from node descriptions.
 - **Built-in offline fallbacks**: none required.
+
+
+</details>
