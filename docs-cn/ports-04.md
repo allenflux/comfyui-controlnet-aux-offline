@@ -1,4 +1,4 @@
-# comfyui\_controlnet\_aux · 接线图册
+# ControlNet Aux · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)　·　[下一页](ports-05.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `DepthAnythingV2Preprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["Depth Anything V2 - Relative"]
-    A["image · IMAGE"] -->|必填| N
-    B["ckpt_name · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Depth Anything V2 - Relative · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,17 +36,7 @@ flowchart LR
 
 工作流标识 `DSINE-NormalMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["DSINE Normal Map"]
-    A["image · IMAGE"] -->|必填| N
-    B["fov · FLOAT<br/>iterations · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![DSINE Normal Map · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -72,17 +52,7 @@ flowchart LR
 
 工作流标识 `LeReS-DepthMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["LeReS Depth Map (enable boost for leres++)"]
-    A["image · IMAGE"] -->|必填| N
-    B["rm_nearest · FLOAT<br/>rm_background · FLOAT<br/>boost · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LeReS Depth Map (enable boost for leres++) · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -99,17 +69,7 @@ flowchart LR
 
 工作流标识 `MeshGraphormer-DepthMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["MeshGraphormer Hand Refiner"]
-    A["image · IMAGE"] -->|必填| N
-    B["mask_bbox_padding · INT<br/>resolution · INT<br/>mask_type · COMBO<br/>mask_expand · INT<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>INPAINTING_MASK · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MeshGraphormer Hand Refiner · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -130,17 +90,7 @@ flowchart LR
 
 工作流标识 `MeshGraphormer+ImpactDetector-DepthMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["MeshGraphormer Hand Refiner With External Detector"]
-    A["image · IMAGE<br/>bbox_detector · BBOX_DETECTOR"] -->|必填| N
-    B["bbox_threshold · FLOAT<br/>bbox_dilation · INT<br/>bbox_crop_factor · FLOAT<br/>drop_size · INT<br/>另有 5 项"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>INPAINTING_MASK · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MeshGraphormer Hand Refiner With External Detector · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -164,17 +114,7 @@ flowchart LR
 
 工作流标识 `Metric3D-DepthMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["Metric3D Depth Map"]
-    A["image · IMAGE"] -->|必填| N
-    B["backbone · COMBO<br/>fx · INT<br/>fy · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Metric3D Depth Map · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -191,17 +131,7 @@ flowchart LR
 
 工作流标识 `Metric3D-NormalMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["Metric3D Normal Map"]
-    A["image · IMAGE"] -->|必填| N
-    B["backbone · COMBO<br/>fx · INT<br/>fy · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Metric3D Normal Map · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -218,17 +148,7 @@ flowchart LR
 
 工作流标识 `MiDaS-DepthMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["MiDaS Depth Map"]
-    A["image · IMAGE"] -->|必填| N
-    B["a · FLOAT<br/>bg_threshold · FLOAT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiDaS Depth Map · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -244,17 +164,7 @@ flowchart LR
 
 工作流标识 `MiDaS-NormalMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["MiDaS Normal Map"]
-    A["image · IMAGE"] -->|必填| N
-    B["a · FLOAT<br/>bg_threshold · FLOAT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiDaS Normal Map · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -270,17 +180,7 @@ flowchart LR
 
 工作流标识 `Zoe_DepthAnythingPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["Zoe Depth Anything"]
-    A["image · IMAGE"] -->|必填| N
-    B["environment · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Zoe Depth Anything · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

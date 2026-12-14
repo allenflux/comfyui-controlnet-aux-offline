@@ -1,4 +1,4 @@
-# comfyui\_controlnet\_aux · 接线图册
+# ControlNet Aux · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-04.md)　·　[下一页](ports-06.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Zoe-DepthMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["Zoe Depth Map"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Zoe Depth Map · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +35,7 @@ flowchart LR
 
 工作流标识 `MaskOptFlow`　·　菜单 `ControlNet Preprocessors/Optical Flow`
 
-```mermaid
-flowchart LR
-    N["Mask Optical Flow (DragNUWA)"]
-    A["optical_flow · OPTICAL_FLOW<br/>mask · MASK"] -->|必填| N
-    N -->|输出| Z["OPTICAL_FLOW<br/>PREVIEW_IMAGE · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Optical Flow (DragNUWA) · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +50,7 @@ flowchart LR
 
 工作流标识 `Unimatch_OptFlowPreprocessor`　·　菜单 `ControlNet Preprocessors/Optical Flow`
 
-```mermaid
-flowchart LR
-    N["Unimatch Optical Flow"]
-    A["image · IMAGE<br/>ckpt_name · COMBO<br/>backward_flow · BOOLEAN<br/>bidirectional_flow · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["OPTICAL_FLOW<br/>PREVIEW_IMAGE · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Unimatch Optical Flow · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -93,17 +67,7 @@ flowchart LR
 
 工作流标识 `ImageIntensityDetector`　·　菜单 `ControlNet Preprocessors/Recolor`
 
-```mermaid
-flowchart LR
-    N["Image Intensity"]
-    A["image · IMAGE"] -->|必填| N
-    B["gamma_correction · FLOAT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Intensity · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -118,17 +82,7 @@ flowchart LR
 
 工作流标识 `ImageLuminanceDetector`　·　菜单 `ControlNet Preprocessors/Recolor`
 
-```mermaid
-flowchart LR
-    N["Image Luminance"]
-    A["image · IMAGE"] -->|必填| N
-    B["gamma_correction · FLOAT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Luminance · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -143,17 +97,7 @@ flowchart LR
 
 工作流标识 `AnimeFace_SemSegPreprocessor`　·　菜单 `ControlNet Preprocessors/Semantic Segmentation`
 
-```mermaid
-flowchart LR
-    N["Anime Face Segmentor"]
-    A["image · IMAGE"] -->|必填| N
-    B["remove_background_using_abg · BOOLEAN<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>ABG_CHARACTER_MASK (MASK) · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Anime Face Segmentor · 接线图](art/node-046.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -169,17 +113,7 @@ flowchart LR
 
 工作流标识 `OneFormer-ADE20K-SemSegPreprocessor`　·　菜单 `ControlNet Preprocessors/Semantic Segmentation`
 
-```mermaid
-flowchart LR
-    N["OneFormer ADE20K Segmentor"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![OneFormer ADE20K Segmentor · 接线图](art/node-047.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -193,17 +127,7 @@ flowchart LR
 
 工作流标识 `OneFormer-COCO-SemSegPreprocessor`　·　菜单 `ControlNet Preprocessors/Semantic Segmentation`
 
-```mermaid
-flowchart LR
-    N["OneFormer COCO Segmentor"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![OneFormer COCO Segmentor · 接线图](art/node-048.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -217,17 +141,7 @@ flowchart LR
 
 工作流标识 `SemSegPreprocessor`　·　菜单 `ControlNet Preprocessors/Semantic Segmentation`
 
-```mermaid
-flowchart LR
-    N["Semantic Segmentor (legacy  alias for UniFormer)"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Semantic Segmentor (legacy, alias for UniFormer) · 接线图](art/node-049.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -241,17 +155,7 @@ flowchart LR
 
 工作流标识 `UniFormer-SemSegPreprocessor`　·　菜单 `ControlNet Preprocessors/Semantic Segmentation`
 
-```mermaid
-flowchart LR
-    N["UniFormer Segmentor"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![UniFormer Segmentor · 接线图](art/node-050.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# comfyui\_controlnet\_aux · 接线图册
+# ControlNet Aux · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `PiDiNetPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["PiDiNet Soft-Edge Lines"]
-    A["image · IMAGE"] -->|必填| N
-    B["safe · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PiDiNet Soft-Edge Lines · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,17 +36,7 @@ flowchart LR
 
 工作流标识 `PyraCannyPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["PyraCanny"]
-    A["image · IMAGE"] -->|必填| N
-    B["low_threshold · INT<br/>high_threshold · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PyraCanny · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -72,17 +52,7 @@ flowchart LR
 
 工作流标识 `LineArtPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Realistic Lineart"]
-    A["image · IMAGE"] -->|必填| N
-    B["coarse · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Realistic Lineart · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -97,17 +67,7 @@ flowchart LR
 
 工作流标识 `ScribblePreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Scribble Lines"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Scribble Lines · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -121,17 +81,7 @@ flowchart LR
 
 工作流标识 `Scribble_PiDiNet_Preprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Scribble PiDiNet Lines"]
-    A["image · IMAGE"] -->|必填| N
-    B["safe · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Scribble PiDiNet Lines · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -146,17 +96,7 @@ flowchart LR
 
 工作流标识 `Scribble_XDoG_Preprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Scribble XDoG Lines"]
-    A["image · IMAGE"] -->|必填| N
-    B["threshold · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Scribble XDoG Lines · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -171,17 +111,7 @@ flowchart LR
 
 工作流标识 `LineartStandardPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Standard Lineart"]
-    A["image · IMAGE"] -->|必填| N
-    B["guassian_sigma · FLOAT<br/>intensity_threshold · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Standard Lineart · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -197,17 +127,7 @@ flowchart LR
 
 工作流标识 `TEEDPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["TEEDPreprocessor"]
-    A["image · IMAGE"] -->|必填| N
-    B["safe_steps · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TEEDPreprocessor · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -222,17 +142,7 @@ flowchart LR
 
 工作流标识 `BAE-NormalMapPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["BAE Normal Map"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![BAE Normal Map · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -246,17 +156,7 @@ flowchart LR
 
 工作流标识 `DepthAnythingPreprocessor`　·　菜单 `ControlNet Preprocessors/Normal and Depth Estimators`
 
-```mermaid
-flowchart LR
-    N["Depth Anything"]
-    A["image · IMAGE"] -->|必填| N
-    B["ckpt_name · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Depth Anything · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

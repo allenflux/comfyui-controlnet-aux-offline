@@ -1,4 +1,4 @@
-# comfyui\_controlnet\_aux · 接线图册
+# ControlNet Aux · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `AIO_Preprocessor`　·　菜单 `ControlNet Preprocessors`
 
-```mermaid
-flowchart LR
-    N["AIO Aux Preprocessor"]
-    A["image · IMAGE"] -->|必填| N
-    B["preprocessor · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![AIO Aux Preprocessor · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,15 +36,7 @@ flowchart LR
 
 工作流标识 `ControlNetAuxSimpleAddText`　·　菜单 `ControlNet Preprocessors`
 
-```mermaid
-flowchart LR
-    N["ControlNetAuxSimpleAddText"]
-    A["image · IMAGE<br/>text · STRING"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ControlNetAuxSimpleAddText · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +50,7 @@ flowchart LR
 
 工作流标识 `HintImageEnchance`　·　菜单 `ControlNet Preprocessors`
 
-```mermaid
-flowchart LR
-    N["Enchance And Resize Hint Images"]
-    A["hint_image · IMAGE<br/>image_gen_width · INT<br/>image_gen_height · INT<br/>resize_mode · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Enchance And Resize Hint Images · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,17 +66,7 @@ flowchart LR
 
 工作流标识 `ExecuteAllControlNetPreprocessors`　·　菜单 `ControlNet Preprocessors`
 
-```mermaid
-flowchart LR
-    N["Execute All ControlNet Preprocessors"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Execute All ControlNet Preprocessors · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +80,7 @@ flowchart LR
 
 工作流标识 `ImageGenResolutionFromImage`　·　菜单 `ControlNet Preprocessors`
 
-```mermaid
-flowchart LR
-    N["Generation Resolution From Image"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE_GEN_WIDTH (INT) · INT<br/>IMAGE_GEN_HEIGHT (INT) · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Generation Resolution From Image · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -138,15 +94,7 @@ flowchart LR
 
 工作流标识 `ImageGenResolutionFromLatent`　·　菜单 `ControlNet Preprocessors`
 
-```mermaid
-flowchart LR
-    N["Generation Resolution From Latent"]
-    A["latent · LATENT"] -->|必填| N
-    N -->|输出| Z["IMAGE_GEN_WIDTH (INT) · INT<br/>IMAGE_GEN_HEIGHT (INT) · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Generation Resolution From Latent · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,15 +108,7 @@ flowchart LR
 
 工作流标识 `PixelPerfectResolution`　·　菜单 `ControlNet Preprocessors`
 
-```mermaid
-flowchart LR
-    N["Pixel Perfect Resolution"]
-    A["original_image · IMAGE<br/>image_gen_width · INT<br/>image_gen_height · INT<br/>resize_mode · COMBO"] -->|必填| N
-    N -->|输出| Z["RESOLUTION (INT) · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pixel Perfect Resolution · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -184,15 +124,7 @@ flowchart LR
 
 工作流标识 `ControlNetPreprocessorSelector`　·　菜单 `ControlNet Preprocessors`
 
-```mermaid
-flowchart LR
-    N["Preprocessor Selector"]
-    A["preprocessor · COMBO"] -->|必填| N
-    N -->|输出| Z["preprocessor · COMBO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Preprocessor Selector · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -205,17 +137,7 @@ flowchart LR
 
 工作流标识 `DensePosePreprocessor`　·　菜单 `ControlNet Preprocessors/Faces and Poses Estimators`
 
-```mermaid
-flowchart LR
-    N["DensePose Estimator"]
-    A["image · IMAGE"] -->|必填| N
-    B["model · COMBO<br/>cmap · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![DensePose Estimator · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -231,17 +153,7 @@ flowchart LR
 
 工作流标识 `MediaPipe-FaceMeshPreprocessor`　·　菜单 `ControlNet Preprocessors/Faces and Poses Estimators`
 
-```mermaid
-flowchart LR
-    N["MediaPipe Face Mesh"]
-    A["image · IMAGE"] -->|必填| N
-    B["max_faces · INT<br/>min_confidence · FLOAT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MediaPipe Face Mesh · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# comfyui\_controlnet\_aux · 接线图册
+# ControlNet Aux · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-05.md)
 
@@ -18,17 +18,7 @@
 
 工作流标识 `ColorPreprocessor`　·　菜单 `ControlNet Preprocessors/T2IAdapter-only`
 
-```mermaid
-flowchart LR
-    N["Color Pallete"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Color Pallete · 接线图](art/node-051.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,17 +32,7 @@ flowchart LR
 
 工作流标识 `ShufflePreprocessor`　·　菜单 `ControlNet Preprocessors/T2IAdapter-only`
 
-```mermaid
-flowchart LR
-    N["Content Shuffle"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT<br/>seed · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Content Shuffle · 接线图](art/node-052.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,17 +47,7 @@ flowchart LR
 
 工作流标识 `InpaintPreprocessor`　·　菜单 `ControlNet Preprocessors/others`
 
-```mermaid
-flowchart LR
-    N["Inpaint Preprocessor"]
-    A["image · IMAGE<br/>mask · MASK"] -->|必填| N
-    B["black_pixel_for_xinsir_cn · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Inpaint Preprocessor · 接线图](art/node-053.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,17 +62,7 @@ flowchart LR
 
 工作流标识 `SAMPreprocessor`　·　菜单 `ControlNet Preprocessors/others`
 
-```mermaid
-flowchart LR
-    N["SAM Segmentor"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM Segmentor · 接线图](art/node-054.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,17 +76,7 @@ flowchart LR
 
 工作流标识 `TilePreprocessor`　·　菜单 `ControlNet Preprocessors/tile`
 
-```mermaid
-flowchart LR
-    N["Tile"]
-    A["image · IMAGE"] -->|必填| N
-    B["pyrUp_iters · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Tile · 接线图](art/node-055.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,17 +91,7 @@ flowchart LR
 
 工作流标识 `TTPlanet_TileGF_Preprocessor`　·　菜单 `ControlNet Preprocessors/tile`
 
-```mermaid
-flowchart LR
-    N["TTPlanet Tile GuidedFilter"]
-    A["image · IMAGE"] -->|必填| N
-    B["scale_factor · FLOAT<br/>blur_strength · FLOAT<br/>radius · INT<br/>eps · FLOAT<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TTPlanet Tile GuidedFilter · 接线图](art/node-056.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -169,17 +109,7 @@ flowchart LR
 
 工作流标识 `TTPlanet_TileSimple_Preprocessor`　·　菜单 `ControlNet Preprocessors/tile`
 
-```mermaid
-flowchart LR
-    N["TTPlanet Tile Simple"]
-    A["image · IMAGE"] -->|必填| N
-    B["scale_factor · FLOAT<br/>blur_strength · FLOAT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TTPlanet Tile Simple · 接线图](art/node-057.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

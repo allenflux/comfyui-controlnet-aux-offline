@@ -1,4 +1,4 @@
-# comfyui\_controlnet\_aux · 接线图册
+# ControlNet Aux · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `OpenposePreprocessor`　·　菜单 `ControlNet Preprocessors/Faces and Poses Estimators`
 
-```mermaid
-flowchart LR
-    N["OpenPose Pose"]
-    A["image · IMAGE"] -->|必填| N
-    B["detect_hand · COMBO<br/>detect_body · COMBO<br/>detect_face · COMBO<br/>resolution · INT<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>POSE_KEYPOINT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![OpenPose Pose · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -50,17 +40,7 @@ flowchart LR
 
 工作流标识 `AnimeLineArtPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Anime Lineart"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Anime Lineart · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -74,17 +54,7 @@ flowchart LR
 
 工作流标识 `AnyLineArtPreprocessor_aux`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["AnyLine Lineart"]
-    A["image · IMAGE"] -->|必填| N
-    B["merge_with_lineart · COMBO<br/>resolution · INT<br/>lineart_lower_bound · FLOAT<br/>lineart_upper_bound · FLOAT<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![AnyLine Lineart · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,17 +73,7 @@ flowchart LR
 
 工作流标识 `BinaryPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Binary Lines"]
-    A["image · IMAGE"] -->|必填| N
-    B["bin_threshold · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Binary Lines · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -128,17 +88,7 @@ flowchart LR
 
 工作流标识 `CannyEdgePreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Canny Edge"]
-    A["image · IMAGE"] -->|必填| N
-    B["low_threshold · INT<br/>high_threshold · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Canny Edge · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -154,17 +104,7 @@ flowchart LR
 
 工作流标识 `DiffusionEdge_Preprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Diffusion Edge (batch size      speed    VRAM  )"]
-    A["image · IMAGE"] -->|必填| N
-    B["environment · COMBO<br/>patch_batch_size · INT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Diffusion Edge (batch size ↑ => speed ↑, VRAM ↑) · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -180,17 +120,7 @@ flowchart LR
 
 工作流标识 `FakeScribblePreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Fake Scribble Lines (aka scribble_hed)"]
-    A["image · IMAGE"] -->|必填| N
-    B["safe · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Fake Scribble Lines (aka scribble_hed) · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -205,17 +135,7 @@ flowchart LR
 
 工作流标识 `HEDPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["HED Soft-Edge Lines"]
-    A["image · IMAGE"] -->|必填| N
-    B["safe · COMBO<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![HED Soft-Edge Lines · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -230,17 +150,7 @@ flowchart LR
 
 工作流标识 `M-LSDPreprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["M-LSD Lines"]
-    A["image · IMAGE"] -->|必填| N
-    B["score_threshold · FLOAT<br/>dist_threshold · FLOAT<br/>resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![M-LSD Lines · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -256,17 +166,7 @@ flowchart LR
 
 工作流标识 `Manga2Anime_LineArt_Preprocessor`　·　菜单 `ControlNet Preprocessors/Line Extractors`
 
-```mermaid
-flowchart LR
-    N["Manga Lineart (aka lineart_anime_denoise)"]
-    A["image · IMAGE"] -->|必填| N
-    B["resolution · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Manga Lineart (aka lineart_anime_denoise) · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
